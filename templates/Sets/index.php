@@ -24,15 +24,15 @@ use App\Utility\ViteManifest;
 	<div class="legacy-center set-search-menu query-<?php echo h($tsumegoFilters->query); ?>">
 		<div class="set-buttons-left">
 			<div class="set-buttons">
-				<button id="topics-button" class="btn btn--filter btn-link collapsed set-search" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+				<button id="topics-button" class="btn btn--filter btn-link collapsed set-search set-search__filter set-search__filter--topics" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
 					<div class="set-button-text">
 							Topics
 					</div>
-					<div class="set-button-icon" id="set-button-icon-topics">
+					<div class="set-button-icon set-button-icon--topics" id="set-button-icon-topics">
 						<?php echo $this->element('filter_chevron'); ?>
 					</div>
 				</button>
-				<div id="dropdown-topics" class="dropdown__menu dropdown__menu--filters legacy-left">
+				<div id="dropdown-topics" class="dropdown__menu dropdown__menu--filters dropdown__menu--topics legacy-left">
 					<?php
 						for($i = 0; $i < count($setTiles); $i++)
 							echo '<div class="dropdown__tile" id="tile-topics' . $i . '">' . h($setTiles[$i]) . '</div>';
@@ -41,21 +41,21 @@ use App\Utility\ViteManifest;
 						<div class="dropdown__tile dropdown__tile-actions__select" id="tile-topics-select-all">Select all</div>
 						<?php if($tsumegoFilters->query)
 						{ ?>
-							<a class="dropdown__tile dropdown__tile-actions__submit" id="tile-topics-submit" href="">Search</a>
+							<a class="dropdown__tile dropdown__tile-actions__submit dropdown__tile-actions__submit--topics" id="tile-topics-submit" href="">Search</a>
 						<?php } ?>
 					</div>
 				</div>
 			</div>
 			<div class="set-buttons">
-				<button id="difficulty-button" class="btn btn--filter btn-link collapsed set-search" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+				<button id="difficulty-button" class="btn btn--filter btn-link collapsed set-search set-search__filter set-search__filter--difficulty" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
 					<div class="set-button-text">
 							Difficulty
 					</div>
-					<div class="set-button-icon" id="set-button-icon-difficulty">
+					<div class="set-button-icon set-button-icon--difficulty" id="set-button-icon-difficulty">
 						<?php echo $this->element('filter_chevron'); ?>
 					</div>
 				</button>
-				<div id="dropdown-difficulty" class="dropdown__menu dropdown__menu--filters legacy-left">
+				<div id="dropdown-difficulty" class="dropdown__menu dropdown__menu--filters dropdown__menu--difficulty legacy-left">
 					<?php
 						for($i = 0; $i < count($difficultyTiles); $i++)
 							echo '<div class="dropdown__tile dropdown__tile--difficulty" id="tile-difficulty' . $i . '" style="--rank-color:' . Rating::rankColorVar($difficultyTiles[$i]) . '">' . h($difficultyTiles[$i]) . '</div>';
@@ -88,20 +88,20 @@ use App\Utility\ViteManifest;
 					</div>
 					<div class="dropdown__tile-actions">
 						<div class="dropdown__tile dropdown__tile-actions__select" id="tile-difficulty-reset">Reset</div>
-						<a class="dropdown__tile dropdown__tile-actions__submit" id="tile-difficulty-submit" href="">Search</a>
+						<a class="dropdown__tile dropdown__tile-actions__submit dropdown__tile-actions__submit--difficulty" id="tile-difficulty-submit" href="">Search</a>
 					</div>
 				</div>
 			</div>
 			<div class="set-buttons">
-				<button id="tags-button" class="btn btn--filter btn-link collapsed set-search" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+				<button id="tags-button" class="btn btn--filter btn-link collapsed set-search set-search__filter set-search__filter--tags" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
 					<div class="set-button-text">
 							Tags
 					</div>
-					<div class="set-button-icon" id="set-button-icon-tags">
+					<div class="set-button-icon set-button-icon--tags" id="set-button-icon-tags">
 						<?php echo $this->element('filter_chevron'); ?>
 					</div>
 				</button>
-				<div id="dropdown-tags" class="dropdown__menu dropdown__menu--filters legacy-left">
+				<div id="dropdown-tags" class="dropdown__menu dropdown__menu--filters dropdown__menu--tags legacy-left">
 					<?php
 						for($i = 0; $i < count($tagTiles); $i++)
 							echo '<div class="dropdown__tile" id="tile-tags' . $i . '">' . h($tagTiles[$i]) . '</div>';
@@ -110,7 +110,7 @@ use App\Utility\ViteManifest;
 						<div class="dropdown__tile dropdown__tile-actions__select" id="tile-tags-select-all">Select all</div>
 						<?php if($tsumegoFilters->query)
 						{ ?>
-							<a class="dropdown__tile dropdown__tile-actions__submit" id="tile-tags-submit" href="">Search</a>
+							<a class="dropdown__tile dropdown__tile-actions__submit dropdown__tile-actions__submit--tags" id="tile-tags-submit" href="">Search</a>
 						<?php } ?>
 					</div>
 				</div>
@@ -122,7 +122,7 @@ use App\Utility\ViteManifest;
 		<form method="post" action="/sets/changeCollectionSize">
 		<div class="set-buttons-right">
 			<div class="set-buttons">Collection size:
-				<input id="set-size-input" type="number" value="<?php echo $tsumegoFilters->collectionSize; ?>" step="<?php echo Constants::$COLLECTION_SIZE_STEP; ?>" min="<?php echo Constants::$MIN_COLLECTION_SIZE; ?>" max="<?php echo Constants::$MAX_COLLECTION_SIZE; ?>" name="collection_size">
+				<input id="set-size-input" class="set-search__size" type="number" value="<?php echo $tsumegoFilters->collectionSize; ?>" step="<?php echo Constants::$COLLECTION_SIZE_STEP; ?>" min="<?php echo Constants::$MIN_COLLECTION_SIZE; ?>" max="<?php echo Constants::$MAX_COLLECTION_SIZE; ?>" name="collection_size">
 			</div>
 			<div class="set-buttons">
 			<input type="submit" id="submit-size-button" class="btn btn--filter btn-link collapsed set-search set-search__submit" value="Submit">
