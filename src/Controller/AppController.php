@@ -9,6 +9,7 @@ use Cake\Http\Exception\MethodNotAllowedException;
 use Cake\Http\Exception\NotFoundException;
 use Cake\Event\EventInterface;
 use ReflectionMethod;
+use App\Model\Table\ScheduleTable;
 use App\Model\Table\SgfTable;
 use App\Model\Table\UserTable;
 use App\Utility\AchievementChecker;
@@ -40,6 +41,7 @@ class AppController extends Controller
 	public function initialize(): void
 	{
 		parent::initialize();
+		ScheduleTable::clearCache();
 		$this->viewBuilder()->setClassName('App');
 		$this->viewBuilder()->addHelpers(['Html', 'Form', 'Pagination']);
 		$this->loadComponent('PlayResultProcessor');
@@ -379,9 +381,9 @@ class AppController extends Controller
 		$this->enforceHttpMethodAttribute();
 		$this->resetStaleBrowserCache();
 
-		//Boards are drawn without a session: a list of a thousand players would otherwise
-		//pay for the login of a visitor who is not there.
-		if ($this instanceof AvatarsController)
+		//Boards and covers are served without a session: a list of a thousand players would
+		//otherwise pay for the login of a visitor who is not there.
+		if ($this instanceof AvatarsController || $this instanceof SetCoversController)
 			return null;
 
 		Auth::init();
@@ -391,7 +393,7 @@ class AppController extends Controller
 				return $this->redirect(['controller' => 'users', 'action' => 'changename']);
 			$this->saveSettingsFromCookies();
 			if (!$this->request->is('ajax'))
-				$this->set('achievementUpdates', new AchievementChecker()->checkStandardAchievements()->finalize()->updated);
+				new AchievementChecker()->checkStandardAchievements()->finalize();
 			$this->set('user', Auth::getUser());
 			$lightDark = Auth::getUser()['theme_id'] == UserTable::THEME_DARK ? 'dark' : 'light';
 			$levelBar = self::levelBar((int) Auth::getUser()['level_bar_id']);
@@ -415,5 +417,13 @@ class AppController extends Controller
 	{
 		parent::beforeRender($event);
 		$this->set('changelogTimestamps', Changelog::timestamps());
+		//The layout shows the cards still waiting, those the checks of this request just queued among them
+		if (Auth::isLoggedIn() && !$this->request->is('ajax'))
+		{
+			if (empty(Util::cookie('disable-achievements')))
+				$this->set('achievementUpdates', AchievementChecker::pendingPopups(Auth::getUserID()));
+			else
+				AchievementChecker::popupsSeen(Auth::getUserID());
+		}
 	}
 }

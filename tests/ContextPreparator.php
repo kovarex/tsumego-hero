@@ -43,10 +43,10 @@ class ContextPreparator
 			'tag_connection', 'tag', 'schedule', 'progress_deletion',
 			'day_record', 'sgf_review', 'sgf', 'challenge_failed_line', 'time_mode_attempt', 'time_mode_session', 'challenge_participant', 'challenge_problem', 'challenge',
 			'tsumego_comment', 'tsumego_issue', 'admin_activity', 'admin_overview_seen', 'message',
-			'achievement_condition', 'achievement_status', 'set_connection',
+			'achievement_popup', 'achievement_condition', 'achievement_status', 'set_connection',
 			'tsumego_attempt', 'user_day', 'active_players_day', 'tsumego_status', 'mistake_training_review', 'mistake_training_day', 'mistake_training_pool',
 			'tsumego_variant', 'tsumego_semeai', 'reject', 'user_avatar', 'user', 'time_mode_rank',
-			'tsumego', 'set', 'phpbb_users', 'phpbb_topics',
+			'tsumego', 'set_cover', 'set', 'phpbb_users', 'phpbb_topics',
 		] as $table)
 			$pdo->exec("DELETE FROM `$table`");
 		// The ids start at 1 again, so a test gets the same ids whichever tests ran before it in the

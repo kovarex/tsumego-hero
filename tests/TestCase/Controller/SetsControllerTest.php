@@ -8,6 +8,7 @@ use App\Utility\AchievementId;
 use App\Utility\Auth;
 use App\Utility\Constants;
 use App\Utility\Rating;
+use App\Utility\SetImage;
 use App\Utility\Util;
 use Facebook\WebDriver\WebDriverBy;
 use Facebook\WebDriver\WebDriverKeys;
@@ -58,6 +59,28 @@ class SetsControllerTest extends IntegrationTestCase
 		$this->assertTextContains('"id":' . AchievementId::LIFE_DEATH_ELEMENTARY->value, $this->view, 'The layout renders the achievements the set page unlocked');
 	}
 
+	//A collection of the achievement that still has problems scheduled to come is not complete yet: its achievement
+	//waits until the last of them is published
+	public function testTheCompletionAchievementWaitsForTheScheduledProblems(): void
+	{
+		$context = new ContextPreparator(['user' => ['name' => 'setViewer']]);
+		foreach ([50, 52, 53, 54] as $setId)
+		{
+			$this->createFullySolvedSet($setId, $context->user['id']);
+			$this->fetchTable('Set')->updateAll(['completion_achievement_id' => AchievementId::LIFE_DEATH_ELEMENTARY->value], ['id' => $setId]);
+		}
+		$scheduledTsumegoId = $this->fetchTable('Tsumego')->saveOrFail($this->fetchTable('Tsumego')->newEntity(['rating' => 1000, 'author' => '']))->id;
+		Util::execute('INSERT INTO schedule (date, tsumego_id, set_id, published) VALUES (?, ?, 52, 0)', [date('Y-m-d', strtotime('+1 day')), $scheduledTsumegoId]);
+		$_COOKIE['disable-achievements'] = false;
+
+		$this->get('sets/50');
+		$this->assertNotContains(AchievementId::LIFE_DEATH_ELEMENTARY->value, array_column($this->viewVariable('achievementUpdates'), 'id'));
+
+		Util::execute('UPDATE schedule SET published = 1');
+		$this->get('sets/50');
+		$this->assertContains(AchievementId::LIFE_DEATH_ELEMENTARY->value, array_column($this->viewVariable('achievementUpdates'), 'id'));
+	}
+
 	//No set is singled out by its id: the sets the page once treated differently (the old beta2
 	//sets, the themed sets without a cover, set 60 with a fixed height) look like any other set.
 	public function testSetPageTreatsEverySetAlike(): void
@@ -66,13 +89,13 @@ class SetsControllerTest extends IntegrationTestCase
 		foreach ([58, 60, 11969] as $setId)
 		{
 			$this->createFullySolvedSet($setId, $context->user['id']);
-			$this->fetchTable('Set')->updateAll(['image' => 'cover' . $setId . '.png'], ['id' => $setId]);
+			$hash = SetImage::store($setId, SetImage::process(WWW_ROOT . 'img' . DS . 'b1.png', 'png'));
 
 			$this->get('sets/' . $setId);
 
 			$this->assertResponseOk();
 			$this->assertResponseContains('<div class="problem-nav__number">1</div>', 'Set ' . $setId . ' shows its problems');
-			$this->assertResponseContains('src="/img/cover' . $setId . '.png"', 'Set ' . $setId . ' shows its cover');
+			$this->assertResponseContains('src="/set-cover/' . $setId . '/' . $hash . '.webp"', 'Set ' . $setId . ' shows its cover');
 			$this->assertResponseContains('<div id="content">', 'Set ' . $setId . ' has no fixed page height');
 		}
 	}

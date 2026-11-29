@@ -7,6 +7,7 @@ use App\Model\Entity\Achievement;
 use App\Model\Table\AchievementConditionTable;
 use App\Model\Table\AchievementTable;
 use App\Model\Table\ProgressDeletionTable;
+use App\Model\Table\ScheduleTable;
 use App\Model\Table\SetTable;
 use App\Model\Table\TimeModeCategoryTable;
 use App\Model\Table\TimeModeRankTable;
@@ -32,6 +33,8 @@ class AchievementChecker
 	{
 		return [
 			'id' => $achievement->id,
+			//the row the card waits in, the browser hands it back once the card was shown
+			'popup_id' => $achievement->popup_id,
 			'name' => $achievement->name,
 			'description' => $achievement->description,
 			'xp' => (int) $achievement->xp,
@@ -87,17 +90,19 @@ class AchievementChecker
 		// unlocked from now on, so a second reason to gain it in the same check does not insert it again
 		$this->existingStatuses[$achievementID->value] = true;
 
-		$this->updated[] = $this->fetchTable('Achievement')->get($achievementID->value);
+		$this->popUp($this->fetchTable('Achievement')->get($achievementID->value));
 	}
 
 	//Unlocks a repeatable achievement and records how often it was earned. Earning
-	//it the first time grants the XP and the popup, later ones only raise the count.
+	//it the first time grants the XP and the popup; a later one raises the count and
+	//shows the popup again, with the count and without XP.
 	//The count records what the player earned, so a collection it can no longer
 	//recount does not lower it.
 	private function gainedTimes(AchievementId $achievementID, int $times): void
 	{
 		if ($times < 1)
 			return;
+		$firstTime = !$this->unlocked($achievementID);
 		$this->gained($achievementID);
 
 		$achievementStatusTable = $this->fetchTable('AchievementStatus');
@@ -105,8 +110,61 @@ class AchievementChecker
 		if (!$status || $status->value >= $times)
 			return;
 
+		$earnedBefore = max(1, (int) $status->value);
 		$status->value = $times;
 		$achievementStatusTable->saveOrFail($status);
+		if ($firstTime || $times <= $earnedBefore)
+			return;
+
+		// the popup of a repeat: the count in the name, no XP (finalize grants what updated holds)
+		$repeat = clone $this->fetchTable('Achievement')->get($achievementID->value);
+		$repeat->name = $repeat->name . ' ×' . $times;
+		$repeat->xp = 0;
+		$this->popUp($repeat);
+	}
+
+	//Queues the card and keeps it until the browser says it was shown (AchievementsController::seen()): the card of a
+	//solve comes with the answer to it, which a player leaving the page right away never gets, so the next page shows it.
+	private function popUp(Achievement $achievement): void
+	{
+		Util::execute('INSERT INTO achievement_popup (user_id, achievement_id, name, xp) VALUES (?, ?, ?, ?)',
+			[Auth::getUserID(), $achievement->id, (string) $achievement->name, (int) $achievement->xp]);
+		$achievement->popup_id = (int) Util::connection()->lastInsertId();
+		$this->updated[] = $achievement;
+	}
+
+	//The cards the player earned and wasn't shown yet, oldest first, those of the check of this page included
+	/** @return list<Achievement> */
+	public static function pendingPopups(int $userID): array
+	{
+		$popups = [];
+		foreach (Util::query('SELECT achievement_popup.id AS popup_id, achievement.id, achievement_popup.name, achievement.description,
+				achievement_popup.xp, achievement.image, achievement.color
+			FROM achievement_popup JOIN achievement ON achievement.id = achievement_popup.achievement_id
+			WHERE achievement_popup.user_id = ? ORDER BY achievement_popup.id', [$userID]) as $row)
+		{
+			$popup = new Achievement($row, ['markClean' => true, 'markNew' => false]);
+			$popup->id = (int) $row['id'];
+			$popup->popup_id = (int) $row['popup_id'];
+			$popup->xp = (int) $row['xp'];
+			$popups[] = $popup;
+		}
+		return $popups;
+	}
+
+	//The cards the browser showed, no page shows them again. Null forgets all of them (a player who turned the cards off).
+	/** @param list<int>|null $popupIDs */
+	public static function popupsSeen(int $userID, ?array $popupIDs = null): void
+	{
+		if ($popupIDs === null)
+		{
+			Util::execute('DELETE FROM achievement_popup WHERE user_id = ?', [$userID]);
+			return;
+		}
+		if (empty($popupIDs))
+			return;
+		Util::execute('DELETE FROM achievement_popup WHERE user_id = ? AND id IN (' . implode(', ', array_fill(0, count($popupIDs), '?')) . ')',
+			[$userID, ...$popupIDs]);
 	}
 
 	private function fillExistingStatuses(): void
@@ -257,13 +315,15 @@ WHERE rn = 1;", [Auth::getUserID(), TimeModeSessionStatusTable::SOLVED]);
 	//the player has solved every problem, not in the trash, of the collections not in the trash that
 	//share it. It is asked each time the player looks at a finished page of one of them, so once
 	//unlocked nothing is counted again, and the database counts the problems still unsolved instead
-	//of loading them all.
+	//of loading them all. While problems are still scheduled into one of them, it waits.
 	public function checkCompletionAchievement(Set $set): AchievementChecker
 	{
 		if ($set->completion_achievement_id === null)
 			return $this;
 		$achievementID = AchievementId::from($set->completion_achievement_id);
 		if ($this->unlocked($achievementID))
+			return $this;
+		if (Util::query('SELECT 1 FROM `set` WHERE completion_achievement_id = ? AND deleted IS NULL AND ' . ScheduleTable::beingFilledSql('`set`.id') . ' LIMIT 1', [$achievementID->value]))
 			return $this;
 		$unsolved = Util::query('SELECT COUNT(*) AS unsolved FROM `set`'
 			. ' JOIN set_connection sc ON sc.set_id = `set`.id'
@@ -308,7 +368,7 @@ WHERE rn = 1;", [Auth::getUserID(), TimeModeSessionStatusTable::SOLVED]);
 	}
 
 	//How many parts of the site's collections the player finished at 100% accuracy, of at least the problems a
-	//collection achievement asks for
+	//collection achievement asks for; a collection problems are still scheduled into doesn't count yet
 	private function countPerfectCollections(): int
 	{
 		$rows = Util::query(
@@ -317,6 +377,7 @@ WHERE rn = 1;", [Auth::getUserID(), TimeModeSessionStatusTable::SOLVED]);
 			. 'JOIN set_connection sc ON sc.set_id = ac.set_id '
 			. 'JOIN tsumego t ON t.id = sc.tsumego_id AND t.deleted IS NULL '
 			. 'WHERE ac.user_id = ? AND ac.achievement_condition_category_id = ? AND ac.value >= ? '
+			. 'AND NOT ' . ScheduleTable::beingFilledSql('ac.set_id') . ' '
 			. 'GROUP BY ac.id, ac.set_partition_or_zero',
 			[Auth::getUserID(), AchievementConditionTable::CATEGORY_SET_ACCURACY, 100]
 		);

@@ -10,6 +10,13 @@ ErrorDocument 503 /maintenance.html
 	Header always set Cache-Control "no-store" "expr=%{REQUEST_STATUS} == 503"
 </IfModule>
 
+# When Apache got the request ("t=" and microseconds), which PHP compares with its own start: the time the request
+# waited for a free PHP process, the queue of the Server-Timing header and of logs/slow.log (src/Utility/RequestTiming.php).
+# Set here, so a value the client sends is replaced.
+<IfModule mod_headers.c>
+	RequestHeader set X-Request-Start "%t"
+</IfModule>
+
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 
@@ -49,4 +56,18 @@ ErrorDocument 503 /maintenance.html
 	<If "%{REQUEST_URI} =~ m#^(/webroot)?/dist/#">
 		Header set Cache-Control "public, max-age=31536000, immutable"
 	</If>
+</IfModule>
+
+# An image a page asks for with the version of its content after it (/img/hp1.png?v=1a2b3c4d, see
+# src/Utility/Asset.php and imageUrl() of scripts/image-versions.mjs) gets a new address whenever it
+# changes, so the browser keeps it for a year too, and the board draws its stones from the cache. An image
+# asked for without one (a link in an e-mail or a forum post, a page elsewhere that shows it) may change
+# under the same address, so it is kept for a day. The forum's own images are the forum's business.
+<IfModule mod_headers.c>
+	<FilesMatch "\.(?i:png|jpe?g|gif|svg|webp|ico)$">
+		<If "%{REQUEST_URI} !~ m#^(/webroot)?/forums/#">
+			Header set Cache-Control "public, max-age=31536000, immutable" "expr=%{QUERY_STRING} =~ /(^|&)v=/"
+			Header set Cache-Control "public, max-age=86400" "expr=%{QUERY_STRING} !~ /(^|&)v=/"
+		</If>
+	</FilesMatch>
 </IfModule>

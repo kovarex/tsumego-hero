@@ -3,9 +3,11 @@
 use App\Model\Table\SetTable;
 use App\Model\Table\ProgressDeletionTable;
 use App\Model\Table\UserTable;
+use App\Utility\Asset;
 use App\Utility\Auth;
 use App\Utility\HtmlSanitizer;
 use App\Utility\Rating;
+use App\Utility\SetImage;
 use App\Utility\TsumegoButton;
 use App\Utility\TsumegoButtons;
 use App\Utility\TsumegoFilters;
@@ -15,6 +17,7 @@ use App\Utility\ViteManifest;
  * @var \App\View\AppView $this
  * @var float|null $bestAccuracy
  * @var float|null $bestTime
+ * @var bool $beingFilled Problems are still scheduled to come into the collection, so no best is kept yet
  * @var string $accuracy
  * @var float $avgTime
  * @var bool $canShare
@@ -60,11 +63,11 @@ echo HtmlSanitizer::sanitize((string) ($set->description ?? ''));
 				<?php
 // an empty collection has no problem to start with, so its cover and Start lead nowhere
 $startHref = $startingSetConnectionID === null ? '' : ' href="/' . $startingSetConnectionID . '"';
-// a cover whose name has a dash at its third letter sits at the bottom of its cell
-if ($tsumegoFilters->query == 'topics' && $set->image)
-	echo '<div class="set-view__cover-cell' . ($set->image[2] != '-' ? '' : ' set-view__img-bottom') . '"><div class="legacy-center set-view__cover">
+// a tall cover (the hero power collections) sits at the bottom of its cell
+if ($tsumegoFilters->query == 'topics' && $set->cover_hash)
+	echo '<div class="set-view__cover-cell' . (SetImage::isTall(SetImage::size((int) $set->id)) ? ' set-view__img-bottom' : '') . '"><div class="legacy-center set-view__cover">
 						<a' . $startHref . '>
-						<img height="252" width="182" src="/img/' . h($set->image) . '"
+						<img height="252" width="182" src="' . h(SetImage::url((int) $set->id, $set->cover_hash)) . '"
 						alt="Tsumego Collection: ' . h($setTitle) . '" title="Tsumego Collection: ' . h($setTitle) . '">
 						</a></div></div>';
 elseif ($tsumegoFilters->query == 'difficulty')
@@ -114,6 +117,8 @@ if ($tsumegoFilters->query != 'topics')
 					echo '<div class="set-view__completed"><b>Completed: ' . $problemSolvedPercent . '%</b></div>';
 					echo '<div class="set-view__accuracy"><b>Accuracy: ' . $accuracy . '%</b>' . ($bestAccuracy !== null ? ' &middot; Best: ' . $bestAccuracy . '%' : '') . '</div>';
 					echo '<div class="set-view__time"><b>Avg. time: ' . $avgTime . 's</b>' . ($bestTime !== null && $bestTime != 60 ? ' &middot; Best: ' . $bestTime . 's' : '') . '</div>';
+					if ($beingFilled)
+						echo '<div class="set-view__being-filled text-muted">New problems are still being added to this collection; best scores and accuracy achievements are counted once it is complete.</div>';
 				} ?>
 			</div>
 			<?php //The reset of the progress under the scores, its form opening right under its link ?>
@@ -146,7 +151,7 @@ if ($tsumegoFilters->query != 'topics')
 					echo '<br><span class="text-muted">You need to complete 50% to reset.</span>';
 				else
 				{
-					echo '<div class="set-view__reset-toggle"><a id="showx">Reset<img id="greyArrow1" src="/img/greyArrow1.png"></a></div>';
+					echo '<div class="set-view__reset-toggle"><a id="showx">Reset<img id="greyArrow1" src="' . Asset::url('/img/greyArrow1.png') . '"></a></div>';
 					echo '<div id="msg2x" class="set-view__reset-form">';
 					echo 'Type "reset" to start this part over: the problems you solved go back to Review, the others are cleared. Solving a Review problem again makes it Mastered.<br><br>';
 					echo '<form action="/sets/resetProgress/' . $set->id . '/' . ($partition + 1) . '" method="post">';
@@ -218,7 +223,7 @@ if ($tsumegoFilters->query != 'topics')
 		<p class="title4">Problems</p>
 		<?php // the Filters link is offered whenever any filter type has active selections ?>
 		<div class="set-view__filters<?php echo empty($tsumegoFilters->sets) && empty($tsumegoFilters->ranks) && empty($tsumegoFilters->tags) ? ' set-view__filters--hidden' : ''; ?>">
-			<a id="showFilters" class="selectable-text">Filters<img id="greyArrowFilter" src="/img/greyArrow1.png"></a>
+			<a id="showFilters" class="selectable-text">Filters<img id="greyArrowFilter" src="<?php echo Asset::url('/img/greyArrow1.png'); ?>"></a>
 		</div>
 		<label class="preview-toggle" title="Toggle board previews"><input type="checkbox" class="preview-zoom-toggle">🔍 Preview</label>
 		<div id="msgFilters">
