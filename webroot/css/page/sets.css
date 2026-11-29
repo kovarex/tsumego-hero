@@ -46,7 +46,7 @@
   margin: 4px auto;
   white-space: nowrap;
 }
-#dropdown-difficulty {
+.dropdown__menu--difficulty {
   display: none;
   position: absolute;
   top: 61px;
@@ -132,7 +132,7 @@
   background: var(--surface-ink);
   color: var(--color-white);
 }
-#dropdown-tags {
+.dropdown__menu--tags {
   display: none;
   position: absolute;
   top: 61px;
@@ -172,29 +172,29 @@
 }
 /* Active filter accent: the set-search-menu gets query-{filter} (from the
    query cookie) and the matching button text/icon + border is colored. */
-.set-search-menu.query-topics #topics-button .set-button-text,
-.set-search-menu.query-topics #set-button-icon-topics .animate-icon {
+.set-search-menu.query-topics .set-search__filter--topics .set-button-text,
+.set-search-menu.query-topics .set-button-icon--topics .animate-icon {
   color: var(--set-filter-topic);
 }
-.set-search-menu.query-difficulty #difficulty-button .set-button-text,
-.set-search-menu.query-difficulty #set-button-icon-difficulty .animate-icon {
+.set-search-menu.query-difficulty .set-search__filter--difficulty .set-button-text,
+.set-search-menu.query-difficulty .set-button-icon--difficulty .animate-icon {
   color: var(--set-filter-difficulty);
 }
-.set-search-menu.query-tags #tags-button .set-button-text,
-.set-search-menu.query-tags #set-button-icon-tags .animate-icon {
+.set-search-menu.query-tags .set-search__filter--tags .set-button-text,
+.set-search-menu.query-tags .set-button-icon--tags .animate-icon {
   color: var(--set-filter-tag);
 }
-.set-search-menu.query-topics #topics-button {
+.set-search-menu.query-topics .set-search__filter--topics {
   border: 1px solid var(--color-tile-green);
 }
-.set-search-menu.query-difficulty #difficulty-button {
+.set-search-menu.query-difficulty .set-search__filter--difficulty {
   border: 1px solid var(--color-tile-purple);
 }
-.set-search-menu.query-tags #tags-button {
+.set-search-menu.query-tags .set-search__filter--tags {
   border: 1px solid var(--color-tile-brown);
 }
 /* The active filters above the problems of a collection, folded in under the Filters link. */
-.set-view-problems #msgFilters {
+.set-view-problems .set-view__filter-panel {
 	display: none;
 	margin: 0 var(--space-1) var(--space-2);
 }
@@ -204,7 +204,7 @@
 	margin: var(--space-2) var(--space-1);
 }
 
-.set-view-problems #showFilters {
+.set-view-problems .set-view__filters-toggle {
 	margin: var(--space-2) var(--space-1);
 }
 
@@ -235,59 +235,57 @@
 .tiles-view {
   margin: 0;
 }
-#submit-size-button {
+.set-search__submit {
   border: 1px solid var(--surface-near-black);
   background: var(--set-size-background);
 }
-#submit-size-button:not(:disabled):hover {
+.set-search__submit:not(:disabled):hover {
   background: var(--set-size-hover-background);
   color: var(--set-filter-hover-text);
 }
-#submit-size-button:disabled {
+.set-search__submit:disabled {
   background: var(--color-white);
   color: var(--color-white);
 }
 /* The site's field, narrow, in the filter bar */
-#set-size-input {
+.set-search__size {
   width: 90px;
   margin: 5px;
 }
-#topics-button,
-#difficulty-button,
-#tags-button {
+.set-search__filter {
   border: 1px solid var(--surface-near-black);
 }
-#tile-topics-submit {
+.dropdown__tile-actions__submit--topics {
   color: var(--set-filter-topic);
   border: 1px solid var(--color-tile-green);
 }
-#tile-difficulty-submit {
+.dropdown__tile-actions__submit--difficulty {
   border: 1px solid var(--color-tile-purple);
   color: var(--set-filter-difficulty);
 }
-#tile-tags-submit {
+.dropdown__tile-actions__submit--tags {
   border: 1px solid var(--color-tile-brown);
   color: var(--set-filter-tag);
 }
 /* on the lighter fill of a tile under the pointer the accent of Search would fall below 4.5:1, so it turns white */
-:is(#tile-topics-submit, #tile-difficulty-submit, #tile-tags-submit):hover {
+.dropdown__tile-actions__submit:hover {
   color: var(--set-filter-hover-text);
 }
 /* Under the pointer a filter button is filled with a deep shade of its colour, bordered in its accent, its text white
    (also the accent of the chosen one): the change reads at a glance and the text keeps 5:1 */
-#topics-button:hover {
+.set-search__filter--topics:hover {
   border-color: var(--set-filter-topic);
   background: var(--set-filter-hover-topic);
 }
-#difficulty-button:hover {
+.set-search__filter--difficulty:hover {
   border-color: var(--set-filter-difficulty);
   background: var(--set-filter-hover-difficulty);
 }
-#tags-button:hover {
+.set-search__filter--tags:hover {
   border-color: var(--set-filter-tag);
   background: var(--set-filter-hover-tag);
 }
-.set-search-menu :is(#topics-button, #difficulty-button, #tags-button):hover :is(.set-button-text, .animate-icon) {
+.set-search-menu .set-search__filter:hover :is(.set-button-text, .animate-icon) {
   color: var(--set-filter-hover-text);
 }
 .set-index {
@@ -316,7 +314,7 @@
   padding: var(--space-4) 0;
   text-align: center;
 }
-#dropdown-topics {
+.dropdown__menu--topics {
   display: none;
   position: absolute;
   top: 61px;

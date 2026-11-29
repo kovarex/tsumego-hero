@@ -223,10 +223,10 @@ if ($tsumegoFilters->query != 'topics')
 		<p class="title4">Problems</p>
 		<?php // the Filters link is offered whenever any filter type has active selections ?>
 		<div class="set-view__filters<?php echo empty($tsumegoFilters->sets) && empty($tsumegoFilters->ranks) && empty($tsumegoFilters->tags) ? ' set-view__filters--hidden' : ''; ?>">
-			<a id="showFilters" class="selectable-text">Filters<img id="greyArrowFilter" src="<?php echo Asset::url('/img/greyArrow1.png'); ?>"></a>
+			<a id="showFilters" class="set-view__filters-toggle selectable-text">Filters<img id="greyArrowFilter" src="<?php echo Asset::url('/img/greyArrow1.png'); ?>"></a>
 		</div>
 		<label class="preview-toggle" title="Toggle board previews"><input type="checkbox" class="preview-zoom-toggle">🔍 Preview</label>
-		<div id="msgFilters">
+		<div id="msgFilters" class="set-view__filter-panel">
 			<div class="active-tiles-container tiles-view">
 <?php
 $hasActiveTiles = false;
