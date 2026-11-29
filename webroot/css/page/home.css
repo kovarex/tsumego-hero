@@ -223,7 +223,7 @@
   margin: 0;
   height: auto;
 }
-#recent-achievement-stream {
+.recent-achievement-stream {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -235,7 +235,7 @@
   font-size: var(--text-sm);
 }
 
-#recent-achievement-stream .recent-achievement-row {
+.recent-achievement-stream .recent-achievement-row {
   display: flex;
   align-items: center;
   padding: 5px 5px;
@@ -245,11 +245,11 @@
   border-radius: var(--radius-md);
 }
 
-#recent-achievement-stream .recent-achievement-icon {
+.recent-achievement-stream .recent-achievement-icon {
   flex: 0 0 44px;
 }
 
-#recent-achievement-stream .recent-achievement-body {
+.recent-achievement-stream .recent-achievement-body {
   flex: 1;
   display: flex;
   justify-content: space-between;
@@ -258,34 +258,34 @@
   min-width: 0;
 }
 
-#recent-achievement-stream .recent-achievement-message {
+.recent-achievement-stream .recent-achievement-message {
   min-width: 0;
   overflow: hidden;
   word-wrap: break-word;
 }
 
-#recent-achievement-stream .recent-achievement-message a {
+.recent-achievement-stream .recent-achievement-message a {
   color: var(--text-on-dark);
   text-decoration: underline;
 }
 
-#recent-achievement-stream .recent-achievement-message a:hover {
+.recent-achievement-stream .recent-achievement-message a:hover {
   color: var(--color-white);
 }
 
 /* User / achievement links emitted by React RecentAchievements.tsx */
 
-#recent-achievement-stream .recent-achievement-user-link,
-#recent-achievement-stream .recent-achievement-achievement-link {
+.recent-achievement-stream .recent-achievement-user-link,
+.recent-achievement-stream .recent-achievement-achievement-link {
   color: var(--text-on-dark);
 }
 
-#recent-achievement-stream .recent-achievement-user-link:hover,
-#recent-achievement-stream .recent-achievement-achievement-link:hover {
+.recent-achievement-stream .recent-achievement-user-link:hover,
+.recent-achievement-stream .recent-achievement-achievement-link:hover {
   color: var(--color-white);
 }
 
-#recent-achievement-stream .recent-achievement-time {
+.recent-achievement-stream .recent-achievement-time {
   color: var(--text-on-dark);
   font-size: var(--text-sm);
   margin-left: var(--space-3);

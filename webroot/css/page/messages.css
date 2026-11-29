@@ -309,7 +309,7 @@
 /* ── Elsewhere ── */
 
 /* The unread count at the end of the row of the name in the account bar */
-#account-bar-messages
+.account-bar__messages
 {
 	position: absolute;
 	top: 2px;

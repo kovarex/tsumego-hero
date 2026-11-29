@@ -76,7 +76,7 @@
 	}
 
 	.nav__icon-link,
-	#soundButton,
+	.nav__sound-link,
 	nav .board-picker
 	{
 		padding-left: 7px;

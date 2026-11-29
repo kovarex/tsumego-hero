@@ -12,7 +12,7 @@ use App\Utility\CookieFlash;
 ?>
 <?php if($valid)
 { ?>
-<div id="login-box" class="users form">
+<div class="auth-box users form">
 	<div class="left signin">
 		<?php echo CookieFlash::render(); ?>
 		 <h1>New password:</h1>
@@ -39,7 +39,7 @@ else
 	if($done)
 	{
 ?>
-	<div id="login-box" class="users form">
+	<div class="auth-box users form">
 	<div class="left signin">
 		 <h1>Your password has been changed.</h1>
 		 <a href="/users/login">Back to Sign In</a>
@@ -51,7 +51,7 @@ else
 <?php }
 else
 { ?>
-	<div id="login-box" class="users form">
+	<div class="auth-box users form">
 	<div class="left signin">
 		 <h1>This link is not valid any more.</h1>
 		 <a href="/users/resetpassword">Ask for a new one</a>

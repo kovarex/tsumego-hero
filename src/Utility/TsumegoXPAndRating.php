@@ -29,7 +29,7 @@ class TsumegoXPAndRating
 	{
 		echo '<div id="xpDisplayDiv" class="play-stake">';
 		if (Auth::isInTimeMode())
-			echo '<div id="time-mode-countdown">10.0</div><div id="plus2">+2</div>';
+			echo '<div id="time-mode-countdown" class="time-mode-countdown">10.0</div>';
 		echo '<div id="status2" class="play-stake__rank" role="button" tabindex="0" aria-expanded="false" aria-controls="playStakeDetails" title="The rating and the reward of the problem">
 		<span class="status-rating">
 		' . Rating::getReadableRankFromRating($this->tsumegoRating) . ' <span class="status-rating__number">(' . $this->tsumegoRating . ')</span>

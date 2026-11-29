@@ -17,7 +17,7 @@ body {
 	padding-top: env(safe-area-inset-top);
 	padding-bottom: env(safe-area-inset-bottom);
 }
-#container {
+.site-page {
   position: relative;
   margin: auto;
   padding-top: 5px;
@@ -106,7 +106,7 @@ li a.nav__menu-link {
 li a.nav__menu-link.nav__link--active {
   color: var(--color-green);
 }
-#signInMenu {
+.site-nav__signin-link {
   padding: 7px 9px 10px 9px;
   margin-top: 0;
   width: 115px;
@@ -116,7 +116,7 @@ li a.nav__menu-link.nav__link--active {
    it matches the nav items (purple, bold, no underline) instead of defaulting
    to a browser-blue underlined link. */
 .site-nav__signin a.nav__menu-link,
-.site-nav__signin #signInMenu {
+.site-nav__signin .site-nav__signin-link {
   font-family: var(--font-family-display);
   letter-spacing: 1px;
   font-size: 24px;
@@ -131,7 +131,7 @@ li a.nav__menu-link.nav__link--active {
   background-color: var(--color-gray);
   color: var(--color-green);
 }
-#header {
+.error-layout__header {
   margin-bottom: 2px;
   padding: 2px;
   background-color: var(--color-sky);
@@ -151,10 +151,10 @@ li a.nav__menu-link.nav__link--active {
   align-items: flex-start;
   gap: 3px;
 }
-#account-bar {
+.account-bar__body {
   height: 100%;
 }
-#account-bar-wrapper {
+.account-bar {
   position: relative;
   width: 145px;
   height: 54px;
@@ -162,13 +162,13 @@ li a.nav__menu-link.nav__link--active {
 }
 /* The account bar reads as a display label, so it keeps its heavy face instead
    of the body serif. */
-#account-bar-xp-wrapper,
-#account-bar-xp,
-#account-bar-user
+.account-bar__caption-box,
+.account-bar__caption,
+.account-bar__user
 {
   font-family: var(--font-family-account);
 }
-#account-bar-xp-wrapper {
+.account-bar__caption-box {
   position: absolute;
   left: 0;
   top: 23px;
@@ -187,7 +187,7 @@ li a.nav__menu-link.nav__link--active {
   border-top-right-radius: 5px;
   border-top-left-radius: 5px;
 }
-#account-bar-xp {
+.account-bar__caption {
   position: relative;
   margin: 3px 0px 0px 0px;
   color: var(--color-white);
@@ -198,10 +198,10 @@ li a.nav__menu-link.nav__link--active {
   letter-spacing: 1px;
   white-space: nowrap;
 }
-#account-bar-xp p {
+.account-bar__caption p {
   position: relative;
 }
-#account-bar-user {
+.account-bar__user {
   letter-spacing: 1px;
   position: absolute;
   top: 0;
@@ -212,20 +212,20 @@ li a.nav__menu-link.nav__link--active {
   font-style: normal;
   font-variant: normal;
 }
-#account-bar-user a {
+.account-bar__user a {
   color: var(--color-green);
   text-decoration: none;
   white-space: nowrap;
 }
 /* A long name stops at the end of the bar instead of pushing the page wider */
-#account-bar-user {
+.account-bar__user {
   max-width: 100%;
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
 }
 /* A click on the bar switches it between the level and the rank (AccountWidget.js) */
-#xp-bar {
+.account-bar__bar {
   cursor: pointer;
   position: absolute;
   left: 0;
@@ -235,7 +235,7 @@ li a.nav__menu-link.nav__link--active {
   background: var(--surface-ink);
   display: inline-block;
 }
-#xp-bar-fill {
+.account-bar__fill {
 	position: absolute;
 	height: 100%;
 	width: 0.1%;
@@ -256,11 +256,11 @@ li a.nav__menu-link.nav__link--active {
 .xp-bar-fill-c3 {
   background-image: linear-gradient(var(--color-orange-1), var(--color-orange-2));
 }
-/* The name in the account bar during a time mode run (TimeModePages.js), over the green of #account-bar-user a */
-#account-bar-user .xp-text-fill-c3x {
+/* The name in the account bar during a time mode run (TimeModePages.js), over the green of .account-bar__user a */
+.account-bar__user .xp-text-fill-c3x {
   color: var(--color-orange-ink);
 }
-#xp-increase-fx {
+.account-bar__gain {
 	position: relative;
 	display: inline-block;
 	height: 100%;
@@ -309,9 +309,6 @@ li a.nav__menu-link.nav__link--active {
 .sites-legend dd {
   margin: 0;
 }
-#darkButton {
-  cursor: pointer;
-}
 /* A heading that can be wider than its column: the line box is taller than the
    type, so a wrapped second line clears the first instead of sitting on it, and
    the lines are balanced so a wrap splits the words evenly. */
@@ -345,14 +342,14 @@ li a.nav__menu-link.nav__link--active {
   right: 0;
   top: 0;
 }
-#logo1 {
+.site-logo {
   position: absolute;
   top: 0px;
   left: 6px;
   display: inline;
   padding: var(--space-1);
 }
-#logo1:hover {
+.site-logo:hover {
   background-color: var(--color-gray);
 }.board-picker {
   display: inline-block;
@@ -381,7 +378,7 @@ input.board-picker__checkbox {
   height: 15px;
 }
 /* The cells of one board in the board picker (BoardSelector.js): its checkbox, its preview and its name */
-#dropdowntable .board-picker__check {
+.board-picker__table .board-picker__check {
   width: 19px;
   text-align: -moz-right;
   text-align: -webkit-right;
@@ -389,7 +386,7 @@ input.board-picker__checkbox {
   top: 1px;
   padding: 4px;
 }
-#dropdowntable .board-picker__preview {
+.board-picker__table .board-picker__preview {
   width: 19px;
   text-align: -moz-center;
   text-align: -webkit-center;
@@ -397,15 +394,15 @@ input.board-picker__checkbox {
   top: 3px;
   padding: 2px;
 }
-#dropdowntable .board-picker__name {
+.board-picker__table .board-picker__name {
   width: 115px;
   padding: 0;
   text-align: left;
 }
 /* The board choice is a page of its own opened from the menu, so it is set in
    the page face rather than the menu's. */
-#dropdowntable,
-#dropdowntable2 {
+.board-picker__table,
+.board-picker__save {
   font-family: var(--font-family-body);
   display: inline-block;
   width: 700px;
@@ -457,7 +454,7 @@ input.board-picker__checkbox {
 .account-menu__item--row4 { --account-menu-row: 4; }
 .account-menu__item--row5 { --account-menu-row: 5; }
 .account-menu__item--row6 { --account-menu-row: 6; }
-#time-mode-countdown {
+.time-mode-countdown {
   font-size: var(--text-xl);
   font-weight: var(--weight-heavy);
 }
@@ -468,17 +465,8 @@ input.board-picker__checkbox {
 .alert-error { background: var(--alert-error-bg); color: var(--alert-error-fg); border-color: var(--alert-error-border); }
 .alert-warning { background: var(--alert-warning-bg); color: var(--alert-warning-fg); border-color: var(--alert-warning-border); }
 .alert-info { background: var(--alert-info-bg); color: var(--alert-info-fg); border-color: var(--alert-info-border); }
-#plus2 {
-  display: none;
-  position: absolute;
-  top: 111px;
-  left: 440px;
-  font-size: var(--text-xl);
-  font-weight: var(--weight-heavy);
-  color: var(--color-blue-accent);
-}
 /* The legacy menu is set in its own wide sans, not in the body serif. */
-#newMenu {
+.site-menu {
   display: inline-block;
   font-family: var(--font-family-menu);
 }
@@ -507,6 +495,7 @@ nav ul .nav__icon-item {
 }
 .nav__icon-link {
   padding: 4px 10px;
+  cursor: pointer;
 }
 /* The history of a problem: its title and table centred, as wide as the table */
 .problem-history {
@@ -546,7 +535,7 @@ nav ul ul {
 nav ul li:hover > ul {
   display: inherit;
 }
-#newMenu li:hover {
+.site-menu li:hover {
   background: var(--nav-hover-gradient);
 }
 nav ul ul li {
@@ -588,25 +577,10 @@ nav ul ul ul li {
 .nav__top-link {
   width: 115px;
 }
-#soundButton {
+.nav__sound-link {
   padding: 8px 14px 1px 14px;
 }
-#errorMessage {
-  width: 304px;
-  padding: 40px;
-  margin: 120px;
-  color: var(--color-red);
-  font-weight: var(--weight-bold);
-  background-color: var(--surface-panel-light);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--color-red);
-  display: none;
-}
-#errorMessageOuter {
-  width: 100%;
-  display: none;
-}
-#targetLockOverlay {
+.play-target-lock {
   position: absolute;
   width: 0;
   height: 0;
@@ -615,7 +589,7 @@ nav ul ul ul li {
   opacity: 0;
   z-index: -1;
 }
-#modeSelector {
+.account-bar__mode {
   width: 9px;
   height: 13px;
   position: absolute;
@@ -780,7 +754,7 @@ nav ul ul ul li {
 
 /* Responsive */
 @media (width < 81.25rem) {
-	#boardsInMenu {
+	.board-picker__trigger {
 		padding-top: 3px;
 		padding-bottom: 3px;
 	}
@@ -793,12 +767,12 @@ nav ul ul ul li {
 /* Logo: same lockup on all breakpoints. Desktop keeps the original 55px height
    (the base.css img{height:auto} rule would otherwise let it render at natural
    size); on mobile it is scaled down to fit the header bar beside the hamburger. */
-#logo1 {
+.site-logo {
 	height: 46px;
 	width: auto;
 }
 @media (width < 77.5rem) {
-	#logo1 {
+	.site-logo {
 		height: 40px;
 		width: auto;
 	}
@@ -808,7 +782,7 @@ nav ul ul ul li {
 	display: none;
 }
 @media (width < 77.5rem) {
-	.whitebox1 #logo1 {
+	.whitebox1 .site-logo {
 		display: none;
 	}
 	.site-logo-text {
@@ -844,12 +818,12 @@ nav ul ul ul li {
 	.whitebox1 .daily-streak {
 		margin-right: 2px;
 	}
-	.whitebox1 #account-bar-wrapper,
-	.whitebox1 #xp-bar,
-	.whitebox1 #account-bar-xp-wrapper {
+	.whitebox1 .account-bar,
+	.whitebox1 .account-bar__bar,
+	.whitebox1 .account-bar__caption-box {
 		width: 58px;
 	}
-	.whitebox1 #account-bar-xp {
+	.whitebox1 .account-bar__caption {
 		font-size: var(--text-xs);
 	}
 }
@@ -877,7 +851,7 @@ nav ul ul ul li {
 		padding: var(--space-2) var(--space-3);
 		min-height: 56px;
 	}
-	#logo1 {
+	.site-logo {
 		display: inline;
 		position: static;
 		height: 40px;
@@ -951,7 +925,7 @@ nav ul ul ul li {
 		z-index: var(--layer-popover-above);
 	}
 	/* Stack the mega-menu vertically instead of absolute hover columns. */
-	.site-nav #newMenu,
+	.site-nav .site-menu,
 	.site-nav nav,
 	.site-nav nav ul,
 	.site-nav nav ul li {
@@ -1062,33 +1036,33 @@ nav ul ul ul li {
 	}
 	/* The account bar stays as a small level (or rating) bar beside the flame, without the name; a tap
 	   switches it between the level and the rank as on the desktop. The hover dropdowns are hidden. */
-	#account-bar-wrapper {
+	.account-bar {
 		flex: none;
 		width: 66px;
 		height: 24px;
 		margin-right: 6px;
 	}
-	#account-bar-user,
-	#account-bar-messages {
+	.account-bar__user,
+	.account-bar__messages {
 		display: none;
 	}
-	#xp-bar,
-	#account-bar-xp-wrapper {
+	.account-bar__bar,
+	.account-bar__caption-box {
 		top: 0;
 		width: 66px;
 		height: 24px;
 	}
-	#account-bar-xp-wrapper {
+	.account-bar__caption-box {
 		pointer-events: none;
 		text-align: center;
 	}
-	#account-bar-xp {
+	.account-bar__caption {
 		margin-top: 4px;
 		font-size: var(--text-xs);
 		letter-spacing: 0;
 	}
 	.account-menu__item,
-	#modeSelector {
+	.account-bar__mode {
 		display: none;
 	}
 }
@@ -1121,8 +1095,8 @@ nav ul ul ul li {
 {
 	.nav__menu-link:hover,
 	.site-nav__signin a.nav__menu-link:hover,
-	#logo1:hover,
-	#newMenu li:hover,
+	.site-logo:hover,
+	.site-menu li:hover,
 	.problem-nav__item--N:hover,
 	.problem-nav__item--V:hover,
 	.problem-nav__item--S:hover,

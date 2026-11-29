@@ -130,11 +130,11 @@ $friendsBadge = $friendRequests > 0
 	? ' <span class="badge badge--alert messages-unread-count" title="Players asking to be your friend">' . $friendRequests . '</span>'
 	: '';
 ?>
-<div id="container" class="legacy-center">
+<div class="site-page legacy-center">
 	<div class="whitebox1">
 		<div class="legacy-left">
 			<a href="/">
-				<img id="logo1" alt="Tsumego Hero" title="Tsumego Hero" src="<?php echo Asset::url('/img/tsumegoHero1.png'); ?>" onmouseover="this.src='<?php echo Asset::url('/img/tsumegoHero2.png'); ?>'" onmouseout="this.src='<?php echo Asset::url('/img/tsumegoHero1.png'); ?>'" height="55px">
+				<img id="logo1" class="site-logo" alt="Tsumego Hero" title="Tsumego Hero" src="<?php echo Asset::url('/img/tsumegoHero1.png'); ?>" onmouseover="this.src='<?php echo Asset::url('/img/tsumegoHero2.png'); ?>'" onmouseout="this.src='<?php echo Asset::url('/img/tsumegoHero1.png'); ?>'" height="55px">
 				<?php //A phone shows the name as plain text, shorter than the logo ?>
 				<span class="site-logo-text">Tsumego</span>
 			</a>
@@ -176,7 +176,7 @@ $friendsBadge = $friendRequests > 0
 				</div>
 			</div>
 			<?php endif; ?>
-			<div id="newMenu">
+			<div id="newMenu" class="site-menu">
 				<nav>
 					<ul>
 						<li><a class="nav__top-link <?php echo $active('home'); ?>" href="/">Home</a>
@@ -231,19 +231,19 @@ $friendsBadge = $friendRequests > 0
 						</li>
 						<li><a href="/forums">Forums</a></li>
 						<li class="nav__icon-item">
-							<a href="#" id="soundButton" onclick="changeSound(); return false;"><img id="soundButtonImage" src="<?php echo Asset::url('/img/' . ($soundSetting === 'off' ? 'sound-icon2.png' : 'sound-icon1.png')); ?>" width="25px"></a>
+							<a href="#" id="soundButton" class="nav__sound-link" onclick="changeSound(); return false;"><img id="soundButtonImage" src="<?php echo Asset::url('/img/' . ($soundSetting === 'off' ? 'sound-icon2.png' : 'sound-icon1.png')); ?>" width="25px"></a>
 						</li>
 						<li class="nav__icon-item">
 							<div class="board-picker">
-								<label for="board-picker-toggle" id="boardsInMenu" class="dropdown__trigger">
+								<label for="board-picker-toggle" id="boardsInMenu" class="dropdown__trigger board-picker__trigger">
 									<img id="boardsButtonImage" src="<?php echo Asset::url('/img/boards-icon1.png'); ?>" width="25px">
 								</label>
 								<input class="dropdown__open" type="checkbox" id="board-picker-toggle" hidden>
 								<label for="board-picker-toggle" class="dropdown__overlay"></label>
 								<div class="dropdown__menu">
-									<table id="dropdowntable"></table>
+									<table id="dropdowntable" class="board-picker__table"></table>
 									<br>
-									<div id="dropdowntable2" class="legacy-center">
+									<div id="dropdowntable2" class="board-picker__save legacy-center">
 										<a class="btn btn--primary" href="<?php echo h(Util::requestUri()); ?>">Save</a>
 										<br><br>
 									</div>
@@ -251,21 +251,21 @@ $friendsBadge = $friendRequests > 0
 							</div>
 						</li>
 						<li class="nav__icon-item">
-							<a class="nav__icon-link" id="darkButton" onclick="darkAndLight();" title="Light or dark theme" aria-label="Switch between light and dark theme"><span class="theme-icon"></span></a>
+							<a class="nav__icon-link" onclick="darkAndLight();" title="Light or dark theme" aria-label="Switch between light and dark theme"><span class="theme-icon"></span></a>
 						</li>
 					</ul>
 				</nav>
 			</div>
 		</div>
 		<?php if (!Auth::isLoggedIn()): ?>
-		<div class="site-nav__signin"><a class="nav__menu-link <?php echo $_page == 'login' ? 'nav__link--active ' : ''; ?>" id="signInMenu" href="/users/login">Sign In</a></div>
+		<div class="site-nav__signin"><a class="nav__menu-link site-nav__signin-link <?php echo $_page == 'login' ? 'nav__link--active ' : ''; ?>" id="signInMenu" href="/users/login">Sign In</a></div>
 		<?php endif; ?>
 	</div>
 	<?php if (Auth::isLoggedIn()): ?>
 		<?php echo $this->element('account_widget', ['bar' => $accountBar, 'unreadMessageCount' => $unreadMessageCount, 'friendsBadge' => $friendsBadge]); ?>
 	<?php endif; ?>
 	<div class="legacy-left whitebox2">
-		<div id="content">
+		<div id="content" class="site-content">
 			<?php
 			echo CookieFlash::render();
 			echo $this->fetch('content');

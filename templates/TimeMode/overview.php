@@ -42,12 +42,12 @@ foreach ($timeModeCategories as $timeModeCategory)
 <br><br>
 <div class="legacy-center">
 	<?php foreach ($timeModeCategories as $timeModeCategory): ?>
-	<img id="timeMode<?php echo $timeModeCategory->id; ?>" src="<?php echo Asset::url('/img/timeMode' . $timeModeCategory->id . '2.png'); ?>" width="200">
+	<img id="timeMode<?php echo $timeModeCategory->id; ?>" class="time-mode-overview__category-image" src="<?php echo Asset::url('/img/timeMode' . $timeModeCategory->id . '2.png'); ?>" width="200">
 	<?php endforeach; ?>
 </div>
 <br><br>
 <?php foreach ($timeModeCategories as $timeModeCategory): ?>
-<div id="time-mode<?php echo $timeModeCategory->id; ?>">
+<div id="time-mode<?php echo $timeModeCategory->id; ?>" class="time-mode-overview__category">
 	<?php
 	$unlocked = true; // the first rank is always unlocked, then the one after each passed one
 	foreach ($timeModeRanks as $timeModeRank):
