@@ -14,15 +14,15 @@ use App\Utility\Auth;
 
 $userID = Auth::getUserID();
 ?>
-<div id="account-bar-wrapper">
-	<div id="account-bar">
-		<div id="account-bar-user" class="account-bar-user-class">
+<div id="account-bar-wrapper" class="account-bar">
+	<div class="account-bar__body">
+		<div id="account-bar-user" class="account-bar__user account-bar-user-class">
 			<a href="/users/view/<?php echo $userID; ?>"><?php echo h(Auth::getUser()['display_name']); ?></a>
 		</div>
-		<a id="account-bar-messages" href="/messages"><?php echo AccountWidget::unreadMessagesBadge($unreadMessageCount); ?></a>
-		<div id="xp-bar">
-			<div id="xp-bar-fill" class="<?php echo $bar['fillClass']; ?>" style="width: <?php echo $bar['ratio'] * 100; ?>%">
-				<div id="xp-increase-fx" style="display:none;">
+		<a id="account-bar-messages" class="account-bar__messages" href="/messages"><?php echo AccountWidget::unreadMessagesBadge($unreadMessageCount); ?></a>
+		<div id="xp-bar" class="account-bar__bar">
+			<div id="xp-bar-fill" class="account-bar__fill <?php echo $bar['fillClass']; ?>" style="width: <?php echo $bar['ratio'] * 100; ?>%">
+				<div id="xp-increase-fx" class="account-bar__gain" style="display:none;">
 					<div id="xp-increase-fx-flicker">
 						<div class="xp-increase-glow1"></div>
 						<div class="xp-increase-glow2"></div>
@@ -32,8 +32,8 @@ $userID = Auth::getUserID();
 				</div>
 			</div>
 		</div>
-		<div id="account-bar-xp-wrapper">
-			<div id="account-bar-xp" class="<?php echo $bar['textClass']; ?>"><?php echo h($bar['text']); ?></div>
+		<div class="account-bar__caption-box">
+			<div id="account-bar-xp" class="account-bar__caption <?php echo $bar['textClass']; ?>"><?php echo h($bar['text']); ?></div>
 		</div>
 	</div>
 </div>

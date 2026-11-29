@@ -26,7 +26,7 @@ interface RecentAchievementsProps {
 export function RecentAchievements({ achievements }: RecentAchievementsProps)
 {
 	return (
-		<div id="recent-achievement-stream">
+		<div className="recent-achievement-stream">
 			{achievements.map(achievement => (
 				<div
 					key={achievement.status_id}

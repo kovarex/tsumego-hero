@@ -2,7 +2,7 @@
 {
 /* The two halves sit side by side and the card takes the height of the taller one, so
    a longer form (or a rendered Google button) grows the card instead of spilling out. */
-#login-box {
+.auth-box {
   display: flex;
   align-items: stretch;
   margin: 5% auto;
@@ -84,7 +84,7 @@
    is dropped, it costs height below the form without telling anyone anything. */
 @media (width < 40rem)
 {
-	#login-box {
+	.auth-box {
 		flex-direction: column;
 		min-height: 0;
 	}

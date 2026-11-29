@@ -42,11 +42,11 @@ echo $this->fetch('script');
 ?>
 </head>
 <body>
-	<div id="container">
-		<div id="header">
+	<div class="site-page">
+		<div class="error-layout__header">
 			<h1><a href="http://cakephp.org"><?php echo h($cakeDescription); ?></a></h1>
 		</div>
-		<div id="content">
+		<div id="content" class="site-content">
 
 			<?php echo CookieFlash::render(); ?>
 

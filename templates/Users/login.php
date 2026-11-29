@@ -10,7 +10,7 @@ use App\Utility\CookieFlash;
  */
 
 ?>
-	<div id="login-box" class="users form">
+	<div class="auth-box users form">
 		<div class="left signin">
 			<?php echo CookieFlash::render(); ?>
 			<h1>Sign in</h1>

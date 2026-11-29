@@ -94,16 +94,12 @@
   border-top-right-radius: 7px;
   border-top-left-radius: 7px;
 }
-#timeMode1,
-#timeMode2,
-#timeMode3 {
+.time-mode-overview__category-image {
   margin: 0 25px;
 }
 /* A category's rank buttons float; the box holds them (flow-root), so what follows - the footer - is
    never squeezed beside the last row of buttons */
-#time-mode1,
-#time-mode2,
-#time-mode3 {
+.time-mode-overview__category {
   display: flow-root;
 }
 .time-mode-icon {

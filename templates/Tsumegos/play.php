@@ -206,7 +206,7 @@ use App\Utility\ViteManifest;
 		<div id="target" class="board-target play-board"></div>
 		<?php //Drawn right away, so the first paint has the board; the rest of the page's code waits for the whole page ?>
 		<?php echo ViteManifest::legacyScript('play-board'); ?>
-		<div id="targetLockOverlay"></div>
+		<div id="targetLockOverlay" class="play-target-lock"></div>
 		<?php //A question of the problem is answered with its buttons, Reset tries again ?>
 		<?php if ($semeai !== null || ($tv != null && $tv->tsumego_variant_type_id == TsumegoVariantTable::TYPE_MULTIPLE_CHOICE)): ?>
 			<div class="text-center">
@@ -215,9 +215,6 @@ use App\Utility\ViteManifest;
 				<br><br>
 			</div>
 		<?php endif; ?>
-		<div id="errorMessageOuter" class="text-center">
-			<div id="errorMessage"></div>
-		</div>
 
 		<?php if (isset($tsumegoButtons)): ?>
 			<?php
@@ -276,7 +273,7 @@ use App\Utility\ViteManifest;
 					<span class="toast__close">x</span>
 				</div>
 				<span class="toast__body">
-					<img id="hpIcon1" src="<?php echo Asset::url('/img/hp5.png'); ?>">
+					<img class="toast__icon" src="<?php echo Asset::url('/img/hp5.png'); ?>">
 					You found a potion, your hearts have been restored.<br>
 					<br class="clear1"/>
 				</span>

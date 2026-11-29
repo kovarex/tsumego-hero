@@ -8,7 +8,7 @@
 	flex-direction: column;
 }
 
-.whitebox2:has(.changelog-page) #content
+.whitebox2:has(.changelog-page) .site-content
 {
 	flex: 1;
 	display: flex;

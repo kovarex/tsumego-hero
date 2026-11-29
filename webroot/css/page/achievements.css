@@ -424,7 +424,7 @@
 .achievementColorBluex3 { --achievement-accent: var(--ach-bluex); }
 .achievementColorTeal3 { --achievement-accent: var(--ach-teal); }
 .achievementColorGold3 { --achievement-accent: var(--ach-gold); }
-#hpIcon1 {
+.toast__icon {
   top: 15px;
   position: relative;
   width: 40px;

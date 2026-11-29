@@ -9,7 +9,7 @@ use App\Utility\Constants;
  * @var string $redirectSignature
  */
 ?>
-<div id="login-box" class="users form">
+<div class="auth-box users form">
   <div class="left signin">
 		<h1>Sign up</h1>
 		<form action="/users/add" id="UserAddForm" method="post" accept-charset="utf-8"><div hidden><input type="hidden" name="_method" value="POST"/></div>

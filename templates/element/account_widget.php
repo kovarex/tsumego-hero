@@ -22,4 +22,4 @@ $userID = Auth::getUserID();
 <div id="heroFriends" class="account-menu__item account-menu__item--row4"><li><a href="/friends">Friends<?php echo $friendsBadge; ?></a></li></div>
 <div id="heroSettings" class="account-menu__item account-menu__item--row5"><li><a href="/users/settings">Settings</a></li></div>
 <div id="heroLogout" class="account-menu__item account-menu__item--row6 account-menu__item--last"><li><a href="/users/logout">Sign Out</a></li></div>
-<div id="modeSelector" class="<?php echo $bar['modeSelectorClass']; ?>"></div>
+<div id="modeSelector" class="account-bar__mode <?php echo $bar['modeSelectorClass']; ?>"></div>

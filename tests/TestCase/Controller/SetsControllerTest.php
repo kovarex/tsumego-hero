@@ -96,7 +96,7 @@ class SetsControllerTest extends IntegrationTestCase
 			$this->assertResponseOk();
 			$this->assertResponseContains('<div class="problem-nav__number">1</div>', 'Set ' . $setId . ' shows its problems');
 			$this->assertResponseContains('src="/set-cover/' . $setId . '/' . $hash . '.webp"', 'Set ' . $setId . ' shows its cover');
-			$this->assertResponseContains('<div id="content">', 'Set ' . $setId . ' has no fixed page height');
+			$this->assertResponseContains('<div id="content" class="site-content">', 'Set ' . $setId . ' has no fixed page height');
 		}
 	}
 

@@ -11,7 +11,7 @@ use App\Utility\CookieFlash;
 ?>
 <?php if(!$sent)
 { ?>
-<div id="login-box" class="users form">
+<div class="auth-box users form">
 	<div class="left signin">
 		<?php echo CookieFlash::render(); ?>
 		<h1>Reset password</h1>
@@ -33,7 +33,7 @@ use App\Utility\CookieFlash;
 <?php }
 else
 { ?>
-<div id="login-box" class="users form">
+<div class="auth-box users form">
 	<div class="left signin">
 		<?php echo CookieFlash::render(); ?>
 		<h1>Reset password</h1>
