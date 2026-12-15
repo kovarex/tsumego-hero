@@ -440,6 +440,17 @@ ORDER BY tsumego_attempt.created DESC, tsumego_attempt.id DESC", [$userID, $user
 		return $this->respondJson(['status' => 'ok']);
 	}
 
+	//Whether the play page shows the XP and the rating change of a problem beside its rank (TsumegoXPAndRating::render()).
+	#[HttpPost]
+	public function rewardBesideRankPreference(): Response
+	{
+		$this->Authorization->authorize('User', 'editPreferences');
+
+		Auth::saveUserField('show_reward_beside_rank', ($this->input('enabled') ?? '') === '1' ? 1 : 0);
+
+		return $this->respondJson(['status' => 'ok']);
+	}
+
 	//Store the avatar a player picked. A choice that is not on offer for this
 	//account (a Google picture it does not have) is ignored, the same way the other
 	//preferences ignore a value they can not store.

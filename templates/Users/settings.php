@@ -198,6 +198,13 @@ use App\Utility\ViteManifest;
 				<label class="field__option"><input type="radio" name="boardOrientation" value="<?php echo UserTable::BOARD_ORIENTATION_SETTING_RANDOM; ?>" data-save="/users/boardOrientationPreference" data-field="orientation" <?php echo $boardOrientationRandomChecked; ?>> Random</label>
 				<label class="field__option"><input type="radio" name="boardOrientation" value="<?php echo UserTable::BOARD_ORIENTATION_SETTING_ORIGINAL; ?>" data-save="/users/boardOrientationPreference" data-field="orientation" <?php echo $boardOrientationOriginalChecked; ?>> Original</label>
 			</div>
+			<div class="field">
+				<span class="field__label">XP and rating of a problem</span>
+				<?php $rewardBesideRank = (bool) ($user['show_reward_beside_rank'] ?? false); ?>
+				<label class="field__option"><input type="radio" name="rewardBesideRank" value="0" data-save="/users/rewardBesideRankPreference" data-field="enabled" <?php echo $rewardBesideRank ? '' : 'checked="checked"'; ?>> On a click on the rank</label>
+				<label class="field__option"><input type="radio" name="rewardBesideRank" value="1" data-save="/users/rewardBesideRankPreference" data-field="enabled" <?php echo $rewardBesideRank ? 'checked="checked"' : ''; ?>> Beside the rank</label>
+				<div class="hint">Beside the rank on a wide screen; a phone still shows them on a tap on the rank.</div>
+			</div>
 		</div>
 	</div>
 	<div class="card card--green">

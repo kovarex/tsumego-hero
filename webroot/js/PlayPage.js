@@ -112,6 +112,26 @@ function updateMistakeTrainingButton(button, xp)
 	});
 })();
 
+//With the setting of the player, the XP and the rating change of the problem move out of the popup of the rank to
+//its left, while the screen is wide enough for them (the width of the desktop layout of play.css)
+(function() {
+	let stake = document.querySelector("#xpDisplayDiv[data-reward-beside-rank]");
+	let reward = document.getElementById("xpDisplay");
+	let rank = document.getElementById("status2");
+	let rating = document.querySelector("#playStakeDetails .play-stake__rating");
+	if (!stake || !reward || !rank || !rating)
+		return;
+	let wide = window.matchMedia("(width >= 64rem)");
+	let place = () => {
+		if (wide.matches)
+			rank.before(reward);
+		else
+			rating.after(reward);
+	};
+	place();
+	wide.addEventListener("change", place);
+})();
+
 //A link with data-toggle shows and hides the element it names, its arrow points down while it is open
 document.querySelectorAll("[data-toggle]").forEach(toggle => toggle.addEventListener("click", event => {
 	event.preventDefault();

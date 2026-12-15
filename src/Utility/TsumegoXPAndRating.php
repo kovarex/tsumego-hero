@@ -24,20 +24,21 @@ class TsumegoXPAndRating
 
 	//The stake of the problem, at the right of its title: the rank of the problem and, in a popup the rank opens
 	//(webroot/js/PlayPage.js), its rating with the XP and the rating a solve brings or a fail costs (filled by
-	//webroot/js/XPStatus.js); the countdown of the time mode shows beside the rank
+	//webroot/js/XPStatus.js); the countdown of the time mode shows beside the rank. With the setting of the player
+	//(show_reward_beside_rank), a wide screen shows the XP and the rating change left of the rank instead
 	public function render(): void
 	{
-		echo '<div id="xpDisplayDiv" class="play-stake">';
+		echo '<div id="xpDisplayDiv" class="play-stake"' . (self::rewardBesideRank() ? ' data-reward-beside-rank' : '') . '>';
 		if (Auth::isInTimeMode())
 			echo '<div id="time-mode-countdown">10.0</div><div id="plus2">+2</div>';
-		echo '<div id="status2" class="play-stake__rank" role="button" tabindex="0" aria-expanded="false" aria-controls="playStakeDetails" title="The rating and the reward of the problem">
+		echo '<div class="play-stake__line"><div id="status2" class="play-stake__rank" role="button" tabindex="0" aria-expanded="false" aria-controls="playStakeDetails" title="The rating and the reward of the problem">
 		<span class="status-rating">
 		' . Rating::getReadableRankFromRating($this->tsumegoRating) . ' <span class="status-rating__number">(' . $this->tsumegoRating . ')</span>
 		</span>
-	</div>
+	</div></div>
 	<div id="playStakeDetails" class="play-stake__details">
 		<div class="play-stake__rating">Problem rating: ' . round($this->tsumegoRating) . '</div>
-		<div id="xpDisplay">
+		<div id="xpDisplay" class="play-stake__reward">
 			<span id="xpDisplayText"></span>
 			<span id="ratingHeader"></span>
 			<div class="rating-tooltip"><span id="ratingGainShort"></span><span class="rating-tooltip__text" id="ratingGainLong"></span></div>
@@ -45,6 +46,11 @@ class TsumegoXPAndRating
 		</div>
 	</div>
 </div>';
+	}
+
+	private static function rewardBesideRank(): bool
+	{
+		return Auth::isLoggedIn() && !empty(Auth::getUser()['show_reward_beside_rank']);
 	}
 
 	//The one place of the messages of the problem, right above the board: Correct!, Incorrect!, the lock
