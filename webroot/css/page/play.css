@@ -566,6 +566,15 @@
 .play-stake__rating {
   margin-bottom: var(--space-1);
 }
+/* The rank, with the XP and the rating change at its left when the player wants them there (PlayPage.js) */
+.play-stake__line {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-3);
+}
+.play-stake__line .play-stake__reward {
+  white-space: nowrap;
+}
 .play-stake .status-rating {
   font-size: var(--text-lg);
   font-weight: var(--weight-bold);

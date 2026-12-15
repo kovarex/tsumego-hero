@@ -59,6 +59,7 @@ use DateTimeImmutable;
  * @property DateTimeImmutable|null $password_reset_token_created
  * @property int $date_format_id
  * @property bool $email_on_new_message
+ * @property bool $show_reward_beside_rank
  * @property string $collection_grouping
  * @property int $collection_size
  * @property string|null $filtered_sets
