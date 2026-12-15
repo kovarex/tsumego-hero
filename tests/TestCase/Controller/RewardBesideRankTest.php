@@ -33,7 +33,7 @@ class RewardBesideRankTest extends IntegrationTestCase
 	{
 		$context = new ContextPreparator(['user' => ['premium' => 1, 'show_reward_beside_rank' => 1], 'tsumego' => 1]);
 		$this->assertSame('line', $this->rewardParentAt(1280, $context));
-		$this->assertTextContains(TsumegoUtil::getXpValue($context->tsumegos[0]) . ' XP', Browser::instance()->find('#xpDisplay')->getText());
+		$this->assertTextContains(TsumegoUtil::getXpValue($context->tsumegos[0]) . ' XP', $this->shownReward);
 	}
 
 	public function testRewardStaysInThePopupOnAPhone(): void
@@ -41,6 +41,9 @@ class RewardBesideRankTest extends IntegrationTestCase
 		$context = new ContextPreparator(['user' => ['premium' => 1, 'show_reward_beside_rank' => 1], 'tsumego' => 1]);
 		$this->assertSame('playStakeDetails', $this->rewardParentAt(400, $context));
 	}
+
+	//The text of the reward as rewardParentAt() saw it, empty while it is in the closed popup
+	private string $shownReward = '';
 
 	//The element the reward is in on the play page at the width: the popup (playStakeDetails) or the line of the rank
 	private function rewardParentAt(int $width, ContextPreparator $context): string
@@ -53,6 +56,8 @@ class RewardBesideRankTest extends IntegrationTestCase
 			$window->setSize(new WebDriverDimension($width, 900));
 			$browser->get('/' . $context->tsumegos[0]['set-connections'][0]['id']);
 			$browser->waitUntilJs('document.getElementById("xpDisplayText").textContent !== ""');
+			//read before the window gets its size back, which can put the reward back into the closed popup
+			$this->shownReward = $browser->driver->executeScript('return document.getElementById("xpDisplay").innerText;');
 			return $browser->driver->executeScript('let parent = document.getElementById("xpDisplay").parentElement; return parent.id || "line";');
 		}
 		finally
