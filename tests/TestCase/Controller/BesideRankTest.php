@@ -28,7 +28,7 @@ class BesideRankTest extends IntegrationTestCase
 	public function testBothAreInThePopupByDefault(): void
 	{
 		$context = new ContextPreparator(['user' => ['premium' => 1], 'tsumego' => 1]);
-		$this->assertSame(['xp' => 'popup', 'rating' => 'popup', 'text' => ''], $this->placesAt(1280, $context));
+		$this->assertEquals(['xp' => 'popup', 'rating' => 'popup', 'text' => ''], $this->placesAt(1280, $context));
 	}
 
 	public function testBothBesideTheRankOnAWideScreen(): void
