@@ -6,10 +6,12 @@
 {
 	function save(input)
 	{
+		// a checkbox sends 1 or 0, as it is checked or not
+		const value = input.type === 'checkbox' ? (input.checked ? '1' : '0') : input.value;
 		fetch(input.dataset.save, {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-			body: input.dataset.field + '=' + encodeURIComponent(input.value)
+			body: input.dataset.field + '=' + encodeURIComponent(value)
 		}).then(function(response)
 		{
 			if (response.ok && input.dataset.reload !== undefined)
