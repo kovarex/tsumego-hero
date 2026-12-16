@@ -440,13 +440,26 @@ ORDER BY tsumego_attempt.created DESC, tsumego_attempt.id DESC", [$userID, $user
 		return $this->respondJson(['status' => 'ok']);
 	}
 
-	//Whether the play page shows the XP and the rating change of a problem beside its rank (TsumegoXPAndRating::render()).
+	//Whether the play page shows the XP of a problem beside its rank (TsumegoXPAndRating::render()).
 	#[HttpPost]
-	public function rewardBesideRankPreference(): Response
+	public function xpBesideRankPreference(): Response
+	{
+		return $this->saveFlag('show_xp_beside_rank');
+	}
+
+	//Whether the play page shows the rating change of a problem beside its rank (TsumegoXPAndRating::render()).
+	#[HttpPost]
+	public function ratingBesideRankPreference(): Response
+	{
+		return $this->saveFlag('show_rating_beside_rank');
+	}
+
+	//Store a setting of a checkbox on the settings page: on only for 1 in the field enabled
+	private function saveFlag(string $column): Response
 	{
 		$this->Authorization->authorize('User', 'editPreferences');
 
-		Auth::saveUserField('show_reward_beside_rank', ($this->input('enabled') ?? '') === '1' ? 1 : 0);
+		Auth::saveUserField($column, ($this->input('enabled') ?? '') === '1' ? 1 : 0);
 
 		return $this->respondJson(['status' => 'ok']);
 	}

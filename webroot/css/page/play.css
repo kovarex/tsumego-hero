@@ -572,7 +572,7 @@
   align-items: baseline;
   gap: var(--space-3);
 }
-.play-stake__line .play-stake__reward {
+.play-stake__line > :not(.play-stake__rank) {
   white-space: nowrap;
 }
 .play-stake .status-rating {

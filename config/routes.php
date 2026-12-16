@@ -396,8 +396,12 @@ return function (RouteBuilder $routes): void
 		['controller' => 'Users', 'action' => 'emailOnNewMessagePreference']
 	);
 	$routes->connect(
-		'/users/rewardBesideRankPreference',
-		['controller' => 'Users', 'action' => 'rewardBesideRankPreference']
+		'/users/xpBesideRankPreference',
+		['controller' => 'Users', 'action' => 'xpBesideRankPreference']
+	);
+	$routes->connect(
+		'/users/ratingBesideRankPreference',
+		['controller' => 'Users', 'action' => 'ratingBesideRankPreference']
 	);
 	$routes->connect(
 		'/users/avatarPreference',
