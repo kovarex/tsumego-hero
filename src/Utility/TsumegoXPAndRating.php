@@ -24,11 +24,13 @@ class TsumegoXPAndRating
 
 	//The stake of the problem, at the right of its title: the rank of the problem and, in a popup the rank opens
 	//(webroot/js/PlayPage.js), its rating with the XP and the rating a solve brings or a fail costs (filled by
-	//webroot/js/XPStatus.js); the countdown of the time mode shows beside the rank. With the setting of the player
-	//(show_reward_beside_rank), a wide screen shows the XP and the rating change left of the rank instead
+	//webroot/js/XPStatus.js); the countdown of the time mode shows beside the rank. With the settings of the player
+	//(show_xp_beside_rank, show_rating_beside_rank), a wide screen shows the XP, the rating change or both left of the
+	//rank instead
 	public function render(): void
 	{
-		echo '<div id="xpDisplayDiv" class="play-stake"' . (self::rewardBesideRank() ? ' data-reward-beside-rank' : '') . '>';
+		echo '<div id="xpDisplayDiv" class="play-stake"' . (self::besideRank('show_xp_beside_rank') ? ' data-xp-beside-rank' : '')
+			. (self::besideRank('show_rating_beside_rank') ? ' data-rating-beside-rank' : '') . '>';
 		if (Auth::isInTimeMode())
 			echo '<div id="time-mode-countdown">10.0</div><div id="plus2">+2</div>';
 		echo '<div class="play-stake__line"><div id="status2" class="play-stake__rank" role="button" tabindex="0" aria-expanded="false" aria-controls="playStakeDetails" title="The rating and the reward of the problem">
@@ -40,17 +42,15 @@ class TsumegoXPAndRating
 		<div class="play-stake__rating">Problem rating: ' . round($this->tsumegoRating) . '</div>
 		<div id="xpDisplay" class="play-stake__reward">
 			<span id="xpDisplayText"></span>
-			<span id="ratingHeader"></span>
-			<div class="rating-tooltip"><span id="ratingGainShort"></span><span class="rating-tooltip__text" id="ratingGainLong"></span></div>
-			<span id="ratingSeparator"></span><div class="rating-tooltip"><span id="ratingLossShort"></span><span class="rating-tooltip__text" id="ratingLossLong"></span></div>
+			<span class="play-stake__rating-change"><span id="ratingHeader"></span><div class="rating-tooltip"><span id="ratingGainShort"></span><span class="rating-tooltip__text" id="ratingGainLong"></span></div><span id="ratingSeparator"></span><div class="rating-tooltip"><span id="ratingLossShort"></span><span class="rating-tooltip__text" id="ratingLossLong"></span></div></span>
 		</div>
 	</div>
 </div>';
 	}
 
-	private static function rewardBesideRank(): bool
+	private static function besideRank(string $column): bool
 	{
-		return Auth::isLoggedIn() && !empty(Auth::getUser()['show_reward_beside_rank']);
+		return Auth::isLoggedIn() && !empty(Auth::getUser()[$column]);
 	}
 
 	//The one place of the messages of the problem, right above the board: Correct!, Incorrect!, the lock

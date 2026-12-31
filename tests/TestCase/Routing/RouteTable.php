@@ -114,7 +114,8 @@ return [
 		'/users/boardOrientationPreference' => ['Users', 'boardOrientationPreference', []],
 		'/users/dateFormatPreference' => ['Users', 'dateFormatPreference', []],
 		'/users/emailOnNewMessagePreference' => ['Users', 'emailOnNewMessagePreference', []],
-		'/users/rewardBesideRankPreference' => ['Users', 'rewardBesideRankPreference', []],
+		'/users/xpBesideRankPreference' => ['Users', 'xpBesideRankPreference', []],
+		'/users/ratingBesideRankPreference' => ['Users', 'ratingBesideRankPreference', []],
 		'/users/avatarPreference' => ['Users', 'avatarPreference', []],
 		'/users/avatarUpload' => ['Users', 'avatarUpload', []],
 		'/users/avatarRemove' => ['Users', 'avatarRemove', []],
@@ -530,9 +531,9 @@ return [
 		'/users/profile/7' => ['Users', 'profile', ['7']],
 		'/users/rating' => ['Users', 'rating', []],
 		'/users/rating/7' => ['Users', 'rating', ['7']],
+		'/users/ratingBesideRankPreference/7' => ['Users', 'ratingBesideRankPreference', ['7']],
 		'/users/restore_account' => ['Users', 'restore_account', []],
 		'/users/restore_account/7' => ['Users', 'restore_account', ['7']],
-		'/users/rewardBesideRankPreference/7' => ['Users', 'rewardBesideRankPreference', ['7']],
 		'/users/settings' => ['Users', 'settings', []],
 		'/users/settings/7' => ['Users', 'settings', ['7']],
 		'/users/levelDays' => ['Users', 'levelDays', []],
@@ -549,6 +550,7 @@ return [
 		'/users/userstats3/7' => ['Users', 'userstats3', ['7']],
 		'/users/view' => ['Users', 'view', []],
 		'/users/view/7' => ['Users', 'view', ['7']],
+		'/users/xpBesideRankPreference/7' => ['Users', 'xpBesideRankPreference', ['7']],
 	],
 
 	//[the controller of the current request, what the code passes to Router::url(), the address it makes]

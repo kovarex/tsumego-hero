@@ -112,21 +112,28 @@ function updateMistakeTrainingButton(button, xp)
 	});
 })();
 
-//With the setting of the player, the XP and the rating change of the problem move out of the popup of the rank to
-//its left, while the screen is wide enough for them (the width of the desktop layout of play.css)
+//With the settings of the player, the XP, the rating change or both move out of the popup of the rank to its left,
+//while the screen is wide enough for them (the width of the desktop layout of play.css)
 (function() {
-	let stake = document.querySelector("#xpDisplayDiv[data-reward-beside-rank]");
+	let stake = document.getElementById("xpDisplayDiv");
 	let reward = document.getElementById("xpDisplay");
 	let rank = document.getElementById("status2");
-	let rating = document.querySelector("#playStakeDetails .play-stake__rating");
-	if (!stake || !reward || !rank || !rating)
+	if (!stake || !reward || !rank)
+		return;
+	let xp = stake.hasAttribute("data-xp-beside-rank") ? document.getElementById("xpDisplayText") : null;
+	let ratingChange = stake.hasAttribute("data-rating-beside-rank") ? reward.querySelector(".play-stake__rating-change") : null;
+	if (!xp && !ratingChange)
 		return;
 	let wide = window.matchMedia("(width >= 64rem)");
 	let place = () => {
 		if (wide.matches)
-			rank.before(reward);
-		else
-			rating.after(reward);
+			rank.before(...[xp, ratingChange].filter(part => part));
+		else {
+			if (xp)
+				reward.prepend(xp);
+			if (ratingChange)
+				reward.append(ratingChange);
+		}
 	};
 	place();
 	wide.addEventListener("change", place);

@@ -194,7 +194,8 @@ class ContextPreparator
 		$user['date_format_id'] = Util::extract('date_format_id', $userInput) ?? UserTable::DATE_FORMAT_ISO;
 		$user['sound'] = (bool) (Util::extract('sound', $userInput) ?? false);
 		$user['email_on_new_message'] = Util::extract('email_on_new_message', $userInput) ?? 1;
-		$user['show_reward_beside_rank'] = Util::extract('show_reward_beside_rank', $userInput) ?? 0;
+		$user['show_xp_beside_rank'] = Util::extract('show_xp_beside_rank', $userInput) ?? 0;
+		$user['show_rating_beside_rank'] = Util::extract('show_rating_beside_rank', $userInput) ?? 0;
 		if ($lastTimeModeCategoryID = Util::extract('last-time-mode-category-id', $userInput))
 			$user['last_time_mode_category_id'] = $lastTimeModeCategoryID;
 		if ($query = Util::extract('query', $userInput))
