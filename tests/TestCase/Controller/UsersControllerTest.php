@@ -483,7 +483,7 @@ class UsersControllerTest extends IntegrationTestCase
 		$browser = Browser::instance();
 		$browser->get('/' . $context->tsumegos[0]['set-connections'][0]['id']);
 		$browser->openPlayEditSection();
-		$browser->clickId('showx8');
+		$browser->clickId('showx6');
 		$this->assertTextContains('Rating history', $browser->driver->getPageSource());
 		$this->assertTextContains('test set', $browser->driver->getPageSource());
 	}

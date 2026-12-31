@@ -16,7 +16,7 @@ class ProblemAdminPagesBrowserTest extends AppTestCase
 		$secondID = SgfTable::upload('(;GM[1]FF[4]SZ[19]C[second];B[aa])', $context->tsumegos[0]['id'], Auth::getUserID(), true)->id;
 
 		$browser = Browser::instance();
-		$browser->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$browser->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 		$saved = $browser->driver->executeAsyncScript("
 			var callback = arguments[arguments.length - 1];
 			window.saveAs = function(blob, name) {
@@ -38,10 +38,10 @@ class ProblemAdminPagesBrowserTest extends AppTestCase
 		$ownID = SgfTable::upload('(;GM[1]FF[4]SZ[19]C[own];B[aa])', $context->tsumegos[0]['id'], Auth::getUserID(), true)->id;
 
 		$browser = Browser::instance();
-		$browser->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$browser->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 		$browser->find('[data-delete="' . $ownID . '"]')->click();
 		$browser->driver->switchTo()->alert()->accept();
-		$browser->waitUntilJs('location.search.includes("delete=' . $ownID . '") && document.readyState === "complete"');
+		$browser->waitUntilJs('!document.getElementById("' . $ownID . '") && document.readyState === "complete"');
 
 		$this->assertFalse($this->fetchTable('Sgf')->exists(['id' => $ownID]));
 		$this->assertCount(0, $browser->getElements('[id="' . $ownID . '"]'));
@@ -57,7 +57,7 @@ class ProblemAdminPagesBrowserTest extends AppTestCase
 		$secondID = SgfTable::upload('(;GM[1]FF[4]SZ[19]C[second];B[aa])', $context->tsumegos[0]['id'], Auth::getUserID(), true)->id;
 
 		$browser = Browser::instance();
-		$browser->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$browser->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 		$browser->hover($browser->find('#compare-' . $secondID));
 
 		foreach ([$secondID, $firstID] as $sgfID)

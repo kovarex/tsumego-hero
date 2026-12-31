@@ -52,7 +52,7 @@ class UploadSgfTest extends IntegrationTestCase
 				'sgfs' => ['(;GM[1]FF[4]SZ[19]C[Version 1])', '(;GM[1]FF[4]SZ[19]C[Version 2])']]]);
 		$this->assertEquals(count($this->fetchTable('Sgf')->find()->where(['tsumego_id' => $context->tsumegos[0]['id']])->toArray()), 2);
 		$browser = Browser::instance();
-		$browser->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$browser->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 		$links = $browser->getElements('.openHistoryPointLink');
 		$this->assertCount(2, $links);
 
@@ -61,7 +61,7 @@ class UploadSgfTest extends IntegrationTestCase
 		$commentBox = $browser->findById('commentBox');
 		$this->assertSame($commentBox->getText(), 'Version 2');
 
-		$browser->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$browser->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 		$links = $browser->getElements('.openHistoryPointLink');
 		$this->assertCount(2, $links);
 		$links[1]->click();
@@ -79,7 +79,7 @@ class UploadSgfTest extends IntegrationTestCase
 				'sgfs' => ['(;GM[1]FF[4]SZ[19]C[Version 1])', '(;GM[1]FF[4]SZ[19]C[Version 2];B[aa])']]]);
 		$this->assertEquals(count($this->fetchTable('Sgf')->find()->where(['tsumego_id' => $context->tsumegos[0]['id']])->toArray()), 2);
 		$browser = Browser::instance();
-		$browser->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$browser->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 		$links = $browser->getElements('.openDiff');
 		$this->assertCount(1, $links);
 		$links[0]->click();

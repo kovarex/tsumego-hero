@@ -26,6 +26,7 @@ use App\Utility\ProblemGoal;
 use App\Utility\Rating;
 use App\Utility\RatingParseException;
 use App\Utility\SgfParser;
+use App\Utility\SgfVersions;
 use App\Utility\SimilarSearchLogic;
 use App\Utility\Trash;
 use App\Utility\TsumegoButton;
@@ -411,6 +412,10 @@ class TsumegosController extends AppController
 		$this->set('dailyResults', $dailyResults);
 		$this->set('setConnection', $setConnection);
 		$this->set('urlParams', $this->queries());
-		$this->set('set', $this->fetchTable('Set')->get($setConnection->set_id));
+		$set = $this->fetchTable('Set')->get($setConnection->set_id);
+		$this->set('set', $set);
+		$this->set('_title', 'History of ' . $set->title . ' - ' . $setConnection->num);
+		//The rating is for everyone, the changes and the SGF versions only for admins
+		$this->set('versions', $this->Authorization->can('Sgf', 'view') ? SgfVersions::ofProblem((int) $tsumegoID) : null);
 	}
 }
