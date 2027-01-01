@@ -514,6 +514,17 @@ nav ul .nav__icon-item {
   width: fit-content;
   margin: 0 auto;
 }
+.problem-history__part {
+  margin-bottom: var(--space-4);
+}
+.problem-history__part .data-table {
+  margin: 0 auto;
+}
+/* A changed description can be long and without a space to break at */
+.problem-history__change {
+  max-width: 600px;
+  overflow-wrap: anywhere;
+}
 /* A red link of the problem's info, over the colour of .selectable-text (play.css, loaded after this file) */
 a.play-edit__history-link--changed {
   color: var(--color-red);

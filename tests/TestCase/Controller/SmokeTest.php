@@ -75,8 +75,8 @@ class SmokeTest extends IntegrationTestCase
 			['url' => 'sets/view/favorites', 'name' => 'Favorites', 'auth' => $loggedIn],
 			['url' => 'sets/sandbox', 'name' => 'Sandbox/premium sets', 'auth' => ['admin', 'premium']],
 
-			// SGF upload history (admin-only)
-			['url' => "sgfs/view/$tsumegoId", 'name' => 'SGF upload history', 'auth' => ['admin']],
+			// History of a problem, with its changes and SGF versions for admins
+			['url' => "tsumegos/history/$setConnectionId", 'name' => 'Problem history', 'auth' => $everyone],
 
 			// Tsumego play
 			['url' => $setConnectionId, 'name' => 'Tsumego play', 'auth' => $everyone],

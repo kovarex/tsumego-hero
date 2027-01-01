@@ -41,7 +41,7 @@ class SgfsControllerTest extends IntegrationTestCase
 		Util::execute('UPDATE sgf SET user_id = NULL WHERE id = ?', [$automaticID]);
 		$ownID = SgfTable::upload('(;GM[1]FF[4]SZ[19]C[own];B[aa])', $tsumegoID, Auth::getUserID(), true)->id;
 
-		$this->get('/sgfs/view/' . $tsumegoID);
+		$this->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 		preg_match('~<tr id="' . $automaticID . '">.*?</tr>~s', $this->view, $automaticRow);
 		preg_match('~<tr id="' . $ownID . '">.*?</tr>~s', $this->view, $ownRow);
 		$this->assertStringContainsString('automatically generated', $automaticRow[0]);
@@ -52,6 +52,18 @@ class SgfsControllerTest extends IntegrationTestCase
 
 		$this->get('/sgfs/view/' . $tsumegoID . '?delete=' . $automaticID);
 		$this->assertTrue($this->fetchTable('Sgf')->exists(['id' => $automaticID]));
+	}
+
+	//The versions of a problem are on its history page, the old address leads there
+	public function testTheOldUploadHistoryLeadsToTheHistoryOfTheProblem(): void
+	{
+		$context = new ContextPreparator([
+			'user' => ['name' => 'viewer', 'admin' => true],
+			'tsumego' => ['set_order' => 1]]);
+
+		$this->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+
+		$this->assertRedirect('/tsumegos/history/' . $context->setConnections[0]['id']);
 	}
 
 	//The versions are numbered among those of the problem that weren't rejected, newest the highest, and a
@@ -67,7 +79,7 @@ class SgfsControllerTest extends IntegrationTestCase
 				['data' => '(;GM[1]FF[4]SZ[19]C[proposed])', 'sgf_status_id' => SgfTable::STATUS_PROPOSED]]]]);
 		$sgfIDs = array_map(fn($sgf) => (int) $sgf['id'], $context->tsumegos[0]['sgfs']);
 
-		$this->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$this->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 
 		$versions = $this->viewVariable('versions');
 		$this->assertSame([$sgfIDs[3], $sgfIDs[2], $sgfIDs[0]], array_map(fn($version) => (int) $version['id'], $versions));
@@ -108,7 +120,7 @@ class SgfsControllerTest extends IntegrationTestCase
 		$this->assertStringNotContainsString('id="compare-' . $b1 . '"', $userUploads);
 
 		// history of the problem
-		$this->get('/sgfs/view/' . $problemA['id']);
+		$this->get('/tsumegos/history/' . $problemA['set-connections'][0]['id']);
 		$history = $this->view;
 		$this->assertStringContainsString('href="/editor?sgfID=' . $a2 . '&diffID=' . $a1 . '"', $history);
 		$this->assertStringNotContainsString('id="compare-' . $a1 . '"', $history);

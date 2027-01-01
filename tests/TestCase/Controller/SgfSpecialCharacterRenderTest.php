@@ -40,7 +40,7 @@ class SgfSpecialCharacterRenderTest extends IntegrationTestCase
 		$this->assertStringContainsString("\n", $comment, 'Newlines should be preserved');
 	}
 
-	//Verify that SGF versions page (sgfs/view) correctly embeds evil SGF in Blob download.
+	//Verify that history page of a problem (tsumegos/history) correctly embeds evil SGF in Blob download.
 	//The view uses: new Blob([json_encode($sgf)]) for download buttons.
 	public function testSgfVersionsPageBlobContainsCorrectSgf()
 	{
@@ -54,7 +54,7 @@ class SgfSpecialCharacterRenderTest extends IntegrationTestCase
 			],
 		]);
 
-		$browser->get('/sgfs/view/' . $context->tsumegos[0]['id']);
+		$browser->get('/tsumegos/history/' . $context->setConnections[0]['id']);
 
 		// Override saveAs to capture Blob, click download, read content back
 		$blobContent = $browser->driver->executeAsyncScript("
